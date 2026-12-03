@@ -5,9 +5,9 @@ date: 2026-12-03
 description: "How I run AI coding agents without handing them my machine: approvals, a sandbox VM, no secrets in context, and human review before merge."
 ---
 
-I once asked an AI agent to delete a project's cache folder. It deleted the whole project folder.
+I once asked an AI agent to delete a project's cache folder. It ran `rm -rf` on the whole project folder.
 
-The agent had almost full access to my file system. Luckily I was taking backups of my server, so I got everything back. Another time, agents opened ports that should have stayed closed and ran commands they shouldn't have run.
+This was on my laptop, and the agent had almost full access to my file system. Luckily I had daily backups, so I restored the project in a couple of minutes. Another time, agents opened ports that should have stayed closed and ran commands they shouldn't have run.
 
 That's when I stopped treating the agent as a helper and started treating it like any process I don't fully trust. It runs with my permissions, so its mistakes are my mistakes.
 
