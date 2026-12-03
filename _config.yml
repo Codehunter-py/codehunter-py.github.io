@@ -1,0 +1,22 @@
+title: Ibrahim Musayev
+description: Linux platform security, PKI and AI-agent security. Notes from running real systems.
+url: https://codehunter-py.github.io
+baseurl: ""
+lang: en
+
+author:
+  name: Ibrahim Musayev
+
+theme: minima
+github_username: Codehunter-py
+linkedin_username: ibrahim-musayev
+
+permalink: /:title/
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+exclude:
+  - README.md
