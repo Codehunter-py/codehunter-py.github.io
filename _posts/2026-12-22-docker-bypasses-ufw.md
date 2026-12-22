@@ -5,7 +5,7 @@ date: 2026-12-22
 description: "Why Docker's published ports bypass ufw, how to check your own server, and two ways to fix it: bind to one address, or filter in DOCKER-USER."
 ---
 
-**TL;DR:** I needed to open one public port on a server where everything else was meant to stay behind a VPN. While working out how to protect it, I found that Docker had already published another port that ufw listed as VPN-only. Here's why that happens, how to check your own server, and two ways to fix it.
+**In short:** I needed to open one public port on a server where everything else was meant to stay behind a VPN. While working out how to protect it, I found that Docker had already published another port that ufw listed as VPN-only. Here's why that happens, how to check your own server, and two ways to fix it.
 
 ## The setup
 
