@@ -7,19 +7,19 @@ description: "How I run AI coding agents without handing them my machine: approv
 
 I once asked an AI agent to delete a project's cache folder. It ran `rm -rf` on the whole project folder.
 
-This was on my laptop, and the agent had almost full access to my file system. Luckily I had daily backups, so I restored the project in a couple of minutes. Another time, agents opened ports that should have stayed closed and ran commands they shouldn't have run.
+This was on my laptop, and the agent had almost full access to my file system. Luckily I had daily backups, so I restored the project in a couple of minutes.
 
 That's when I stopped treating the agent as a helper and started treating it like any process I don't fully trust. It runs with my permissions, so its mistakes are my mistakes.
 
 These are the rules I use now.
 
-## 1. I approve every change
+## 1. Risky actions wait for my yes
 
-The agent can read freely. Every write, install or command with side effects waits for my yes.
+The agent can read freely. Risky actions wait for my yes. Routine ones go through an automated check.
 
-Sometimes that slows me down. When it does, I give the agent a short allowlist of safe commands it can run without asking. Everything else still waits for me. This has already stopped it from deleting files I didn't want deleted.
+Sometimes that slows me down. When it does, I give the agent a short allowlist of safe commands it can run without asking. This setup has already stopped it from deleting files I didn't want deleted.
 
-Auto-accept and skip-permission modes stay off.
+I never run it with permission checks switched off.
 
 ## 2. Nothing installs on my Mac
 
@@ -48,7 +48,7 @@ A written scope ties the agent to one job. Think of it as a harness.
 
 Review agents only get read-only tools. My security agent scans code, dependencies and public endpoints from an isolated container, and it's read-only by default. Active tests need my OK for each target and each technique. It can suggest changes to its own scope, but they only count once I merge them.
 
-I wouldn't recommend anyone run an agent with full access. An agent with full access is a ticking bomb. It can destroy your server at any time.
+I wouldn't recommend anyone run an agent with full access. It can do as much damage as you can, only faster.
 
 ## 6. On production, the agent writes the command and I run it
 
@@ -56,12 +56,12 @@ On production servers, the agent hands me the commands instead of running them. 
 
 ## 7. Skills are third-party code
 
-A skill is a set of instructions the agent will follow, so I vet it like any dependency. I pin it to a commit and read it for prompt injection and data exfiltration before importing it. That's also why skills run inside the VM and not on my Mac.
+A skill is a set of instructions the agent will follow, so I vet it like any dependency. I pin it to a commit and read it for prompt injection and data exfiltration before importing it. Any tools or scripts a skill needs run inside the VM.
 
 ## The one rule
 
 If you keep one thing from this post: never give an agent more access than the job needs.
 
-My agent deleted a project folder because it could. Today it can't. That's not because the agent got smarter. It's because the environment won't let it.
+My agent deleted a project folder because it could. Today that command would have to get past several checks first. That's not because the agent got smarter. It's because its environment got stricter.
 
 Which rule would you never run an agent without?
