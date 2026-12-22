@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 'ufw said "VPN only". Docker published the port anyway.'
+title: "Why Docker bypasses your ufw firewall, and how to fix it"
 date: 2026-12-22
 description: "Why Docker's published ports bypass ufw, how to check your own server, and two ways to fix it: bind to one address, or filter in DOCKER-USER."
 ---
